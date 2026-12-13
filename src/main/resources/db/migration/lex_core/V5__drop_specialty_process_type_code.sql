@@ -1,4 +1,4 @@
--- Elimina code de especialidad y tipo de asunto: el id identifica el registro y el front no usa el código.
+-- Elimina code de especialidad y tipo de asunto: el id identifica el registro y el front no usa el cÃ³digo.
 ALTER TABLE `process_type` DROP INDEX `uk_process_type_code`;
 ALTER TABLE `process_type` DROP COLUMN `code`;
 

@@ -8,7 +8,7 @@ SET time_zone = '+00:00';
 -- ---------------------------------------------------------------------------
 -- app_config: configuraciones iniciales del producto
 -- ---------------------------------------------------------------------------
-INSERT INTO `app_config` (`key`, `value`, `updated_at`, `updated_by`) VALUES
+INSERT IGNORE INTO `app_config` (`key`, `value`, `updated_at`, `updated_by`) VALUES
 (
   'scheduler_config',
   CAST('{"enabled":true,"mode":"custom_days","days":["mon","tue","wed","thu","fri"],"hour":8,"minute":0,"interval_hours":4,"interval_minutes":0,"cron_expression":"0 8 * * 1-5","timezone":"America/Bogota"}' AS JSON),
@@ -62,7 +62,7 @@ INSERT INTO `app_config` (`key`, `value`, `updated_at`, `updated_by`) VALUES
 -- schema_migrations: marca 001-006 como aplicadas (DDL ya está en V1).
 -- Evita que VIGILIS_DB_APPLY_MIGRATIONS=true intente ALTER sobre el baseline.
 -- ---------------------------------------------------------------------------
-INSERT INTO `schema_migrations` (`version`, `applied_at`) VALUES
+INSERT IGNORE INTO `schema_migrations` (`version`, `applied_at`) VALUES
   ('001_initial', UTC_TIMESTAMP(3)),
   ('002_unificacion_vigilancia', UTC_TIMESTAMP(3)),
   ('003_eliminacion_logica_vigilancias', UTC_TIMESTAMP(3)),

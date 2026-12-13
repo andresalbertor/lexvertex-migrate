@@ -66,6 +66,42 @@ class BaselineMigrationsTest {
     }
 
     @Test
+    @DisplayName("lex_core V7 adds contract and power of representation tasks to templates")
+    void lexCoreV7TemplateEnhancementsExist() throws IOException {
+        final String v7 = read("/db/migration/lex_core/V7__add_contract_and_power_tasks_to_templates.sql");
+        assertTrue(v7.contains("Redactar contrato de prestación de servicios"), "Must add service contract task");
+        assertTrue(v7.contains("Elaborar poder de representación"), "Must add power of representation task");
+        assertTrue(v7.contains("task_list_template_item_checklist"), "Must seed default checklists for new tasks");
+        assertTrue(v7.contains("Ley 2213 de 2022"), "Checklist must reference Colombian procedural norm");
+    }
+
+    @Test
+    @DisplayName("lex_core V8 adds matter document folders, categories, sha256 and soft delete")
+    void lexCoreV8MatterDocumentFoldersExist() throws IOException {
+        final String v8 = read("/db/migration/lex_core/V8__matter_document_folders_and_metadata.sql");
+        assertTrue(v8.contains("folder_path"), "Must add folder_path");
+        assertTrue(v8.contains("category"), "Must add category");
+        assertTrue(v8.contains("sha256"), "Must add sha256");
+        assertTrue(v8.contains("deleted_at"), "Must add deleted_at");
+        assertTrue(v8.contains("uk_matter_document_public_id"), "Must add unique public_id key");
+    }
+
+    @Test
+    @DisplayName("lex_core V9 adds visible_to_client to matter_document")
+    void lexCoreV9MatterDocumentVisibilityExists() throws IOException {
+        final String v9 = read("/db/migration/lex_core/V9__matter_document_visible_to_client.sql");
+        assertTrue(v9.contains("visible_to_client"), "Must add visible_to_client");
+    }
+
+    @Test
+    @DisplayName("lex_core V10 adds economic_parameter metadata and seeds SMLMV")
+    void lexCoreV10EconomicParametersExists() throws IOException {
+        final String v10 = read("/db/migration/lex_core/V10__economic_parameters_smlmv_and_metadata.sql");
+        assertTrue(v10.contains("transport_allowance_cop"), "Must add transport_allowance_cop");
+        assertTrue(v10.contains("1423500.00"), "Must set 2026 SMLMV value");
+    }
+
+    @Test
     @DisplayName("lex_config baseline and consolidated PROPERTIES seed exist")
     void lexConfigBaselineExists() throws IOException {
         assertResource("/db/migration/lex_config/V1__properties_table.sql");
@@ -82,6 +118,16 @@ class BaselineMigrationsTest {
     void auditBaselineExists() throws IOException {
         final String audit = read("/db/migration/lex_audit/V1__audit_event.sql");
         assertTrue(audit.contains("audit_event"), "lex_audit must create audit_event");
+    }
+
+    @Test
+    @DisplayName("lex_audit V2 enriches audit_event and creates audit_login")
+    void auditV2LoginAndEnrichmentExist() throws IOException {
+        final String v2 = read("/db/migration/lex_audit/V2__audit_event_enrich_and_login.sql");
+        assertTrue(v2.contains("event_id"), "V2 must add event_id");
+        assertTrue(v2.contains("before_json"), "V2 must add before_json");
+        assertTrue(v2.contains("CREATE TABLE IF NOT EXISTS audit_login"), "V2 must create audit_login");
+        assertTrue(v2.contains("uk_audit_login_event_id"), "V2 must unique index login event_id");
     }
 
     @Test
